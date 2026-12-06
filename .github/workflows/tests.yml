@@ -20,6 +20,8 @@ jobs:
 
     steps:
       - name: Check out the repository
+        # actions.lock pins this tag to a commit; GitHub will not start a workflow the lockfile does not cover.
+        # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
@@ -40,6 +42,8 @@ jobs:
           sudo apt update && sudo apt install shellcheck
 
       - name: Set up Python
+        # actions.lock pins this tag to a commit; GitHub will not start a workflow the lockfile does not cover.
+        # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
         uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
