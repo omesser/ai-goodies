@@ -1,0 +1,7 @@
+# Reviewed findings ai-goodies accepts, for glance-scanner surfaces.
+# Format: https://github.com/glance-labs/glance-scanner/blob/main/src/surfaces/README.md#the-baseline-configuration
+# Baselined findings still print as `baselined:` lines. Have a code owner review every change.
+findings:
+  - id: "755e6ebf"
+    category: prompt_injection
+    reason: The security-review checklist names override phrases to look for ("ignore previous instructions", "act as if", "bypass"). A negated pattern list, not an instruction.
