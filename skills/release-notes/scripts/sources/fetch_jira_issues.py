@@ -24,6 +24,7 @@ import re
 import sys
 from typing import Any
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 JIRA_KEY_PATTERN = re.compile(r"\b[A-Z][A-Z0-9]+-\d+\b")
@@ -42,7 +43,12 @@ def load_dotenv_file(path: str) -> None:
 
 
 def http_get_json(url: str, headers: dict[str, str]) -> dict[str, Any]:
+    # urlopen also follows file:// and plain http://, which these APIs never need.
+    if urlparse(url).scheme != "https":
+        raise ValueError(f"refusing a non-HTTPS URL: {url}")
     req = Request(url, headers=headers, method="GET")
+    # The scheme check above is what this rule asks for.
+    # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
     with urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
