@@ -36,6 +36,8 @@ jobs:
     steps:
       - &checkout-ai-goodies
         name: Check out ai-goodies
+        # actions.lock pins this tag to a commit; GitHub will not start a workflow the lockfile does not cover.
+        # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
         uses: actions/checkout@v7.0.1
         with:
           path: ai-goodies
@@ -43,6 +45,8 @@ jobs:
 
       - &checkout-scanner
         name: Check out the scanner
+        # actions.lock pins this tag to a commit; GitHub will not start a workflow the lockfile does not cover.
+        # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
         uses: actions/checkout@v7.0.1
         with:
           repository: glance-labs/glance-scanner
@@ -53,6 +57,8 @@ jobs:
       - &setup-node
         name: Set up Node
         # The scanner's CI pins 22; it has no engines field or .nvmrc.
+        # actions.lock pins this tag to a commit; GitHub will not start a workflow the lockfile does not cover.
+        # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
         uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
@@ -103,6 +109,8 @@ jobs:
         # partial scan closes the alerts for every file it skipped. The SARIF
         # sets its own category, glance-scanner/<command>/, over any category input.
         if: inputs.upload_sarif && (steps.scan.outputs.code == '0' || steps.scan.outputs.code == '1')
+        # actions.lock pins this tag to a commit; GitHub will not start a workflow the lockfile does not cover.
+        # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
         uses: github/codeql-action/upload-sarif@v4.39.5
         with:
           sarif_file: ${{ runner.temp }}/glance.sarif
@@ -122,6 +130,8 @@ jobs:
       - *build-scanner
 
       - name: Set up Python
+        # actions.lock pins this tag to a commit; GitHub will not start a workflow the lockfile does not cover.
+        # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
         uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'

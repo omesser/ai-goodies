@@ -27,6 +27,8 @@ jobs:
 
     steps:
       - name: Check out the repository
+        # actions.lock pins this tag to a commit; GitHub will not start a workflow the lockfile does not cover.
+        # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
