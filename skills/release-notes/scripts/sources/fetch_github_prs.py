@@ -44,7 +44,12 @@ def load_dotenv_file(path: str) -> None:
 
 
 def http_get_json(url: str, headers: dict[str, str]) -> dict[str, Any]:
+    # urlopen also follows file:// and plain http://, which these APIs never need.
+    if urlparse(url).scheme != "https":
+        raise ValueError(f"refusing a non-HTTPS URL: {url}")
     request = Request(url, headers=headers, method="GET")
+    # The scheme check above is what this rule asks for.
+    # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
     with urlopen(request, timeout=30) as response:
         return json.loads(response.read().decode("utf-8"))
 
