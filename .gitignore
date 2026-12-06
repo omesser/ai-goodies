@@ -43,3 +43,6 @@ tmp/
 
 # Local Claude/agent state (keep shared config, ignore local-only)
 .claude/settings.local.json
+
+# Git worktrees for parallel sessions: git worktree add .worktrees/<topic>
+.worktrees/
