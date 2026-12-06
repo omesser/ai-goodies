@@ -52,17 +52,19 @@ repos:
         exclude: templates
         args: [--autofix, --indent, '2', '--offset', '2', --preserve-quotes]
 
-    # Shell formatting and check. The shfmt hook installs a prebuilt shfmt of
-    # the version in its rev, so this file alone pins it, locally and in CI.
+    # Shell formatting and check. Both hooks install a prebuilt binary of the
+    # version in their rev, so this file alone pins them, locally and in CI.
   - repo: https://github.com/scop/pre-commit-shfmt
     rev: v3.15.0-1
     hooks:
       - id: shfmt
         args: ['-l', '-i', '2', '-ci', '-sr', '-w']
-  - repo: https://github.com/jumanjihouse/pre-commit-hooks
-    rev: 3.0.0
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
     hooks:
       - id: shellcheck
+        # The jumanjihouse hook this replaces excluded SC1091 (unfollowed source).
+        args: [-e, SC1091]
 
     # Actions lockfile coverage (offline). CI's verify-lockfile job runs the full --verify.
   - repo: local
