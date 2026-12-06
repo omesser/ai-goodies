@@ -52,12 +52,16 @@ repos:
         exclude: templates
         args: [--autofix, --indent, '2', '--offset', '2', --preserve-quotes]
 
-    # Shell formatting and check
-  - repo: https://github.com/jumanjihouse/pre-commit-hooks
-    rev: 3.0.0
+    # Shell formatting and check. The shfmt hook installs a prebuilt shfmt of
+    # the version in its rev, so this file alone pins it, locally and in CI.
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
         args: ['-l', '-i', '2', '-ci', '-sr', '-w']
+  - repo: https://github.com/jumanjihouse/pre-commit-hooks
+    rev: 3.0.0
+    hooks:
       - id: shellcheck
 
     # Actions lockfile coverage (offline). CI's verify-lockfile job runs the full --verify.

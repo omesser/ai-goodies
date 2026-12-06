@@ -27,16 +27,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Install shfmt
-        # Through gh, with the job token: the anonymous API call shares the
-        # runner IP's rate limit and fails with 403.
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download --repo mvdan/sh --pattern '*_linux_amd64' --output shfmt
-          chmod +x shfmt && sudo mv shfmt /usr/bin/
-          shfmt --version
-
       - name: Install shellcheck
         run: |
           sudo apt update && sudo apt install shellcheck
