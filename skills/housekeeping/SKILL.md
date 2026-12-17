@@ -2,7 +2,7 @@
 name: housekeeping
 description: Review a repo for coding-standards, design, and architecture violations, fix 1 to 3 small ones in separate PRs, and report the bigger ones.
 disable-model-invocation: true
-compatibility: Requires git and Matt Pocock's codebase-design, code-review, and pr skills (https://github.com/mattpocock/skills). Reads issues and PRs and opens PRs through whatever forge access is available, such as the gh CLI or a forge connector. Opening PRs needs push access to the target repo. Without it, the skill reports only.
+compatibility: Requires git and Matt Pocock's codebase-design, code-review, and pr skills (https://github.com/mattpocock/skills). For issues and PRs, prefers the gh CLI when installed and falls back to another forge tool or connector. Opening PRs needs push access to the target repo. Without it, the skill reports only.
 metadata:
   requires-skills: "codebase-design, code-review, pr"
   requires-skills-source: "https://github.com/mattpocock/skills"
