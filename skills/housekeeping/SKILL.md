@@ -18,12 +18,12 @@ metadata:
 - The target's `AGENTS.md`, `CLAUDE.md`, and `CONTRIBUTING.md` beat this skill, including any rule about pushing or opening PRs.
 - Never stash or discard uncommitted work. Stop if the tree is dirty.
 - Run the repo's checks on the default branch and keep the result as the baseline.
-- Scope to the area the user named, or to the hot spots in recent `git log`. Don't review the whole repo.
+- Review the whole repo, unless the user named an area. Then review only that area.
 - Read `GLOSSARY.md` for domain terms and `docs/adr/` for decisions you must not re-litigate. Check open PRs so you don't duplicate work in flight.
 
 ## Review
 
-Review the scope through three lenses, in parallel sub-agents with fresh contexts when you can:
+Review through three lenses, in parallel sub-agents with fresh contexts when you can:
 
 - **Coding standards.** The repo's standards docs and the smell baseline, both from `code-review` step 3. A documented standard overrides a smell. Skip what tooling already enforces.
 - **Code design.** Depth, seams, locality, and testability, in `codebase-design` vocabulary.
