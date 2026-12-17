@@ -33,7 +33,7 @@ The argument is optional.
 
 Run the preflight checks. Stop and report on any failure.
 
-- `gh repo view <owner/repo> --json viewerPermission,defaultBranchRef` shows `WRITE`, `MAINTAIN`, or `ADMIN`. Without push access, skip Phase 4 and deliver the report only.
+- `gh repo view <owner/repo> --json viewerPermission,defaultBranchRef` shows `WRITE`, `MAINTAIN`, or `ADMIN`. Some tokens return an empty value; treat that as unknown and let the first push decide. Without push access, skip Phase 4 and deliver the report only.
 - The working tree is clean. Never stash or discard the user's changes.
 - Read the target's `AGENTS.md`, `CLAUDE.md`, and `CONTRIBUTING.md`. Their rules beat this skill. If they forbid pushing or opening PRs without approval, ask before Phase 4.
 
