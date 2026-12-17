@@ -19,7 +19,7 @@ metadata:
 - Never stash or discard uncommitted work. If the tree is dirty or you lack push access, open no PRs and deliver the report only.
 - Run the repo's checks on the default branch and keep the result as the baseline.
 - Review the whole repo, unless the user named an area. Then review only that area.
-- Read `GLOSSARY.md` for domain terms and `docs/adr/` for decisions you must not re-litigate. Check open PRs so you don't duplicate work in flight.
+- Read `GLOSSARY.md` for domain terms and `docs/adr/` for decisions you must not re-litigate. Check open PRs and issues so you don't duplicate work in flight.
 
 ## Review
 
@@ -44,14 +44,14 @@ REPORT  src/store/          Design. Store re-exports every SQL helper, so caller
 
 ## Fix
 
-One branch and one PR per finding, off the latest default branch. Make the smallest change that fixes it, and add any neighbors you spot to the report. Every check that passed at baseline must still pass; if one fails and the cause isn't obvious, move the finding to the report. Write the PR body with the `pr` skill, using the real before and after check output as evidence. Open it ready for review unless the repo asks for drafts. Never merge or enable auto-merge.
+One branch and one PR per finding, off the latest default branch. If an open issue covers the finding, follow its guidelines and constraints, and reference it in the PR. Make the smallest change that fixes it, and add any neighbors you spot to the report. Every check that passed at baseline must still pass; if one fails and the cause isn't obvious, move the finding to the report. Write the PR body with the `pr` skill, using the real before and after check output as evidence. Open it ready for review unless the repo asks for drafts. Never merge or enable auto-merge.
 
 ## Report
 
 ```markdown
 ## PRs opened
 
-- <PR link>: Type parseFlags' return value instead of `any` (standards)
+- <PR link>: Type parseFlags' return value instead of `any` (standards). Fixes #<n>, following its guidelines.
 
 ## Bigger issues
 
@@ -61,4 +61,4 @@ One branch and one PR per finding, off the latest default branch. Make the small
 Suggested issue: "Deepen Store behind a single interface". Run `/improve-codebase-architecture` on `src/store/` first.
 ```
 
-Order bigger issues by impact. Suggest an issue for each, but don't open one unless the user asks.
+Order bigger issues by impact. Name the matching open issue for any PR or bigger issue that has one. Suggest an issue for each bigger issue without one, but don't open it unless the user asks.
