@@ -57,7 +57,7 @@ jobs:
         # upload_sarif, it uploads only a complete scan.
         # actions.lock pins this tag to a commit; GitHub will not start a workflow the lockfile does not cover.
         # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-        uses: glance-labs/glance-scanner-action@v1.0.0
+        uses: glance-labs/glance-scanner-action@v1.0.1
         with:
           scan-type: ${{ matrix.scan-type }}
           upload-sarif: ${{ inputs.upload_sarif }}
