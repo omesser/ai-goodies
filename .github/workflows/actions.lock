@@ -5,10 +5,10 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.5'
+        - 'github/codeql-action@v4.39.6'
     '.github/workflows/glance-scanner.yml':
         - 'actions/checkout@v7.0.1'
-        - 'glance-labs/glance-scanner-action@v1.0.0'
+        - 'glance-labs/glance-scanner-action@v1.0.1'
     '.github/workflows/secret-scanning.yaml':
         - 'actions/checkout@v7.0.1'
         - 'trufflesecurity/trufflehog@v3.100.1'
@@ -38,14 +38,14 @@ dependencies:
         commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
-    'github/codeql-action@v4.39.5':
-        ref: 'v4.39.5'
-        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@v4.39.6':
+        ref: 'v4.39.6'
+        commit: 'sha1-819595899d1cfe1cc8699600736abce75d59edb3'
         owner_id: 9919
         repo_id: 259445878
-    'glance-labs/glance-scanner-action@v1.0.0':
-        ref: 'v1.0.0'
-        commit: 'sha1-eea0d27e958a9c2a8ddcc3900b16d9046fc9b905'
+    'glance-labs/glance-scanner-action@v1.0.1':
+        ref: 'v1.0.1'
+        commit: 'sha1-9ca83d5ee38a5c15080963a326fdcdd783c06bb6'
         owner_id: 351550861
         repo_id: 1491109069
         uses:
