@@ -11,7 +11,7 @@ Create LinkedIn posts that feel human, useful, and credible: proven hook framewo
 
 ## Process Workflow
 
-### Phase 1: Audience + Positioning (CRITICAL)
+### Phase 1: Audience + Positioning
 
 Before writing, define:
 
