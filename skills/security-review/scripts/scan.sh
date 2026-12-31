@@ -166,8 +166,8 @@ fi
 [[ -n "$(qfind 'terragrunt.hcl')" ]] && HAS_TERRAGRUNT=1 && echo "  + Terragrunt"
 [[ -n "$(qfind 'Dockerfile*')" ]] && HAS_DOCKERFILE=1 && echo "Dockerfile"
 [[ -d ".github/workflows" ]] && HAS_GHA=1 && echo "GitHub Actions"
-grep -rql '^kind:' --include='*.yaml' --include='*.yml' . 2> /dev/null |
-  grep -qv '.git/' && HAS_KUBE=1 && echo "Kubernetes"
+grep -qv '.git/' < <(grep -rql '^kind:' --include='*.yaml' --include='*.yml' . 2> /dev/null) &&
+  HAS_KUBE=1 && echo "Kubernetes"
 [[ -f package.json ]] && HAS_JS=1 && echo "JavaScript/TypeScript"
 [[ -f go.mod ]] && HAS_GO=1 && echo "Go"
 { [[ -f Cargo.toml ]] || [[ -n "$(qfind 'Cargo.toml')" ]]; } && HAS_RUST=1 && echo "Rust"
@@ -192,14 +192,14 @@ if [[ $CHANGED_ONLY -eq 1 ]]; then
     CHANGED_ONLY=0
   else
     echo "$CHANGED_FILES"
-    echo "$CHANGED_FILES" | grep -qE '\.py$' || HAS_PYTHON=0
-    echo "$CHANGED_FILES" | grep -qE '\.tf$' || HAS_TF=0
-    echo "$CHANGED_FILES" | grep -q 'Dockerfile' || HAS_DOCKERFILE=0
-    echo "$CHANGED_FILES" | grep -q '.github/workflows' || HAS_GHA=0
-    echo "$CHANGED_FILES" | grep -qE '\.sh$' || HAS_SHELL=0
-    echo "$CHANGED_FILES" | grep -qE '\.(js|ts|jsx|tsx)$' || HAS_JS=0
-    echo "$CHANGED_FILES" | grep -qE '\.go$' || HAS_GO=0
-    echo "$CHANGED_FILES" | grep -qE '(\.rs$|Cargo\.(toml|lock)$)' || HAS_RUST=0
+    grep -qE '\.py$' <<< "$CHANGED_FILES" || HAS_PYTHON=0
+    grep -qE '\.tf$' <<< "$CHANGED_FILES" || HAS_TF=0
+    grep -q 'Dockerfile' <<< "$CHANGED_FILES" || HAS_DOCKERFILE=0
+    grep -q '.github/workflows' <<< "$CHANGED_FILES" || HAS_GHA=0
+    grep -qE '\.sh$' <<< "$CHANGED_FILES" || HAS_SHELL=0
+    grep -qE '\.(js|ts|jsx|tsx)$' <<< "$CHANGED_FILES" || HAS_JS=0
+    grep -qE '\.go$' <<< "$CHANGED_FILES" || HAS_GO=0
+    grep -qE '(\.rs$|Cargo\.(toml|lock)$)' <<< "$CHANGED_FILES" || HAS_RUST=0
   fi
 fi
 export CHANGED_FILES

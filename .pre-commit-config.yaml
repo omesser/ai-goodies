@@ -60,7 +60,7 @@ repos:
       - id: shfmt
         args: ['-l', '-i', '2', '-ci', '-sr', '-w']
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
         # The jumanjihouse hook this replaces excluded SC1091 (unfollowed source).
