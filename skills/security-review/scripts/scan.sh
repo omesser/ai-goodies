@@ -166,7 +166,7 @@ fi
 [[ -n "$(qfind 'terragrunt.hcl')" ]] && HAS_TERRAGRUNT=1 && echo "  + Terragrunt"
 [[ -n "$(qfind 'Dockerfile*')" ]] && HAS_DOCKERFILE=1 && echo "Dockerfile"
 [[ -d ".github/workflows" ]] && HAS_GHA=1 && echo "GitHub Actions"
-grep -qv '.git/' < <(grep -rql '^kind:' --include='*.yaml' --include='*.yml' . 2> /dev/null) &&
+grep -rq '^kind:' --include='*.yaml' --include='*.yml' --exclude-dir=.git . 2> /dev/null &&
   HAS_KUBE=1 && echo "Kubernetes"
 [[ -f package.json ]] && HAS_JS=1 && echo "JavaScript/TypeScript"
 [[ -f go.mod ]] && HAS_GO=1 && echo "Go"
