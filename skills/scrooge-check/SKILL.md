@@ -56,4 +56,4 @@ One line per Phase 2 smell, each paired with the concrete fix for it. Then:
 **SCROOGE: REDEEMED** — no smells, ship it.
 **SCROOGE: STILL HAUNTED (N)** — fix the N items above first.
 
-Whole report stays under ~15 lines. This is a pre-mortem, not a novel.
+Keep the report short; the phase templates set its shape. This is a pre-mortem, not a novel.
